@@ -1,9 +1,9 @@
 /* Green Life Clinic custom styles */
-:root { --clinic-green: #198754; }
+:root { --clinic-blue: #0d6efd; }
 
 .hero {
-  background: linear-gradient(135deg, #e9f7ef 0%, #ffffff 100%);
-  border-left: 6px solid var(--clinic-green);
+  background: linear-gradient(135deg, #e7f1ff 0%, #ffffff 100%);
+  border-left: 6px solid var(--clinic-blue);
 }
 
 .doctor-card { transition: transform .15s ease, box-shadow .15s ease; }
@@ -15,7 +15,7 @@
   width: 56px;
   height: 56px;
   object-fit: cover;
-  border: 2px solid #d1e7dd;
+  border: 2px solid #cfe2ff;
 }
 
 .doctor-avatar-lg {

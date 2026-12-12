@@ -6,7 +6,7 @@
         <img src="{% static 'img/doctor-avatar.jpg' %}" alt="{{ doctor.name }}" class="rounded-circle doctor-avatar me-2">
         <div>
           <h5 class="card-title mb-0">{{ doctor.name }}</h5>
-          <h6 class="card-subtitle text-muted small mt-1"><i class="bi bi-award text-success me-1"></i>{{ doctor.specialization|upper }}</h6>
+          <h6 class="card-subtitle text-muted small mt-1"><i class="bi bi-award text-primary me-1"></i>{{ doctor.specialization|upper }}</h6>
         </div>
       </div>
       <p class="card-text small mb-1"><i class="bi bi-building text-muted me-1"></i>{{ doctor.department.name }}</p>
@@ -16,7 +16,7 @@
       </span>
     </div>
     <div class="card-footer bg-transparent border-0">
-      <a href="{% url 'clinic:doctor_detail' doctor.pk %}" class="btn btn-outline-success btn-sm w-100">View details <i class="bi bi-arrow-right ms-1"></i></a>
+      <a href="{% url 'clinic:doctor_detail' doctor.pk %}" class="btn btn-outline-primary btn-sm w-100">View details <i class="bi bi-arrow-right ms-1"></i></a>
     </div>
   </div>
 </div>

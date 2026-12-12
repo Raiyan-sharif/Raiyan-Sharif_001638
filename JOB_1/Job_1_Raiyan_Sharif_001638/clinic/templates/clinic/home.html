@@ -6,14 +6,14 @@
   <div class="row align-items-center g-4">
     <div class="col-lg-7">
       <h1 class="display-6 fw-bold">Find the right doctor at Green Life Clinic</h1>
-      <p class="lead"><i class="bi bi-heart-pulse text-success me-1"></i>{{ total }} doctor{{ total|pluralize }} in {{ departments|length }} departments &middot; {{ available_count }} available today.</p>
+      <p class="lead"><i class="bi bi-heart-pulse text-primary me-1"></i>{{ total }} doctor{{ total|pluralize }} in {{ departments|length }} departments &middot; {{ available_count }} available today.</p>
       <form class="row g-2" method="get" action="{% url 'clinic:home' %}">
         <div class="col-12 col-md-8">
           <input type="search" name="q" value="{{ query }}" class="form-control form-control-lg"
                  placeholder="Search by name or specialization (e.g. Child, Eye)">
         </div>
         <div class="col-12 col-md-4 d-grid">
-          <button class="btn btn-success btn-lg" type="submit"><i class="bi bi-search me-1"></i>Search</button>
+          <button class="btn btn-primary btn-lg" type="submit"><i class="bi bi-search me-1"></i>Search</button>
         </div>
       </form>
     </div>
@@ -39,7 +39,7 @@
       <div class="card h-100 shadow-sm">
         <div class="card-body">
           <h5 class="card-title">{{ name }}</h5>
-          <a class="btn btn-success" href="{% url 'clinic:department' slug %}">See doctors</a>
+          <a class="btn btn-primary" href="{% url 'clinic:department' slug %}">See doctors</a>
         </div>
       </div>
     </div>

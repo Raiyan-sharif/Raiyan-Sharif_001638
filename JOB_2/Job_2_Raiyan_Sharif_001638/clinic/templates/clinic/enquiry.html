@@ -3,12 +3,12 @@
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-lg-7">
-    <h1 class="h3 mb-3"><i class="bi bi-envelope text-success me-2"></i>Send an Enquiry</h1>
+    <h1 class="h3 mb-3"><i class="bi bi-envelope text-primary me-2"></i>Send an Enquiry</h1>
     <form method="post" novalidate>
       {% csrf_token %}
       {% include "clinic/_form_errors.html" %}
       {% for field in form %}{% include "clinic/_field.html" %}{% endfor %}
-      <button type="submit" class="btn btn-success">Send enquiry</button>
+      <button type="submit" class="btn btn-primary">Send enquiry</button>
     </form>
   </div>
 </div>

@@ -2,15 +2,15 @@
 {% block title %}My appointments{% endblock %}
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-  <h1 class="h3 mb-0"><i class="bi bi-calendar-check text-success me-2"></i>My appointment requests</h1>
+  <h1 class="h3 mb-0"><i class="bi bi-calendar-check text-primary me-2"></i>My appointment requests</h1>
   <div>
-    <a href="{% url 'clinic:profile' %}" class="btn btn-outline-success"><i class="bi bi-pencil-square me-1"></i>Update profile</a>
-    <a href="{% url 'clinic:request_appointment' %}" class="btn btn-success"><i class="bi bi-plus-circle me-1"></i>New request</a>
+    <a href="{% url 'clinic:profile' %}" class="btn btn-outline-primary"><i class="bi bi-pencil-square me-1"></i>Update profile</a>
+    <a href="{% url 'clinic:request_appointment' %}" class="btn btn-primary"><i class="bi bi-plus-circle me-1"></i>New request</a>
   </div>
 </div>
 <div class="table-responsive">
 <table class="table table-hover align-middle">
-  <thead class="table-success"><tr><th>Date</th><th>Doctor</th><th>Problem</th><th>Status</th><th></th></tr></thead>
+  <thead class="table-primary"><tr><th>Date</th><th>Doctor</th><th>Problem</th><th>Status</th><th></th></tr></thead>
   <tbody>
   {% for a in appointments %}
     <tr>

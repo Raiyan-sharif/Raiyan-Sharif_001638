@@ -9,7 +9,7 @@
   </ol>
 </nav>
 <div class="card shadow-sm">
-  <div class="card-header bg-success text-white d-flex align-items-center gap-3">
+  <div class="card-header bg-primary text-white d-flex align-items-center gap-3">
     <img src="{% static 'img/doctor-avatar.jpg' %}" alt="{{ doctor.name }}" class="rounded-circle doctor-avatar-lg">
     <div>
       <h1 class="h4 mb-0">{{ doctor.name }}</h1>
@@ -24,8 +24,8 @@
       <tr><th>Consultation fee</th><td>{{ doctor.consultation_fee|floatformat:0|intcomma }} Tk</td></tr>
       <tr><th>Available</th><td>{{ doctor.is_available|yesno:"Yes - you can book today,No - currently unavailable" }}</td></tr>
     </table>
-    {% if doctor.is_available %}<a href="{% url 'clinic:request_appointment' %}?doctor={{ doctor.pk }}" class="btn btn-success"><i class="bi bi-calendar-plus me-1"></i>Request appointment</a>{% endif %}
-    <a href="{% url 'clinic:enquiry' %}?doctor={{ doctor.pk }}" class="btn btn-outline-success"><i class="bi bi-envelope me-1"></i>Send an enquiry</a>
+    {% if doctor.is_available %}<a href="{% url 'clinic:request_appointment' %}?doctor={{ doctor.pk }}" class="btn btn-primary"><i class="bi bi-calendar-plus me-1"></i>Request appointment</a>{% endif %}
+    <a href="{% url 'clinic:enquiry' %}?doctor={{ doctor.pk }}" class="btn btn-outline-primary"><i class="bi bi-envelope me-1"></i>Send an enquiry</a>
     <a href="{% url 'clinic:doctor_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back to list</a>
   </div>
 </div>

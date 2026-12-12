@@ -8,7 +8,7 @@
       {% csrf_token %}
       {% include "clinic/_form_errors.html" %}
       {% for field in form %}{% include "clinic/_field.html" %}{% endfor %}
-      <button class="btn btn-success">Send request</button>
+      <button class="btn btn-primary">Send request</button>
       <a href="{% url 'clinic:my_appointments' %}" class="btn btn-outline-secondary">Cancel</a>
     </form>
   </div>

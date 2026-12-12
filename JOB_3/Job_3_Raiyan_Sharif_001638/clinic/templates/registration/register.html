@@ -4,7 +4,7 @@
 <div class="row justify-content-center">
   <div class="col-lg-8">
     <div class="card shadow-sm">
-      <div class="card-header bg-success text-white"><h1 class="h4 mb-0"><i class="bi bi-person-plus me-2"></i>Patient registration</h1></div>
+      <div class="card-header bg-primary text-white"><h1 class="h4 mb-0"><i class="bi bi-person-plus me-2"></i>Patient registration</h1></div>
       <div class="card-body">
         <form method="post" novalidate>
           {% csrf_token %}
@@ -20,7 +20,7 @@
             <div class="col-md-6">{% with field=form.password1 %}{% include "clinic/_field.html" %}{% endwith %}</div>
             <div class="col-md-6">{% with field=form.password2 %}{% include "clinic/_field.html" %}{% endwith %}</div>
           </div>
-          <button type="submit" class="btn btn-success">Create account</button>
+          <button type="submit" class="btn btn-primary">Create account</button>
           <span class="ms-2 small">Already registered? <a href="{% url 'login' %}">Log in</a></span>
         </form>
       </div>
