@@ -1,0 +1,78 @@
+# =====================================================================
+# Job 02 - Django shell commands (Green Life Clinic)
+# Run interactively:   python manage.py shell
+# or all at once:      python manage.py shell < shell_commands.txt
+# =====================================================================
+
+from datetime import date
+from decimal import Decimal
+from django.contrib.auth.models import User
+from django.db.models import Count, Avg
+from clinic.models import Department, Doctor, PatientProfile, AppointmentRequest
+
+# ---------- 1. CREATE: single records ---------------------------------
+medicine = Department.objects.create(name="Medicine Department", floor=1)
+child = Department(name="Child Care Department", floor=2)
+child.save()
+
+Doctor.objects.create(name="Dr. Rafiq Ahmed", department=medicine, specialization="Medicine",
+                      joining_date=date(2016, 5, 1), consultation_fee=800, is_available=True)
+
+# ---------- 2. CREATE: multiple records (bulk_create) -----------------
+Doctor.objects.bulk_create([
+    Doctor(name="Dr. Salma Begum", department=medicine, specialization="Skin",
+           joining_date=date(2019, 8, 15), consultation_fee=1000, is_available=False),
+    Doctor(name="Dr. Tanvir Hasan", department=child, specialization="Child",
+           joining_date=date(2014, 1, 10), consultation_fee=900, is_available=True),
+    Doctor(name="Dr. Nusrat Jahan", department=child, specialization="Eye",
+           joining_date=date(2021, 3, 20), consultation_fee=700, is_available=True),
+])
+
+# ---------- 3. CREATE: related records --------------------------------
+# a doctor created through the department's reverse relation
+temp = child.doctors.create(name="Dr. Temp Doctor", specialization="Child",
+                            joining_date=date(2024, 1, 1), consultation_fee=500)
+# a patient (built-in User) with a profile and an appointment request
+u = User.objects.create_user("rahim", "rahim@example.com", "Rahim@12345", first_name="Rahim")
+PatientProfile.objects.create(user=u, phone="01712345678", address="Mirpur, Dhaka")
+AppointmentRequest.objects.create(patient=u, doctor=Doctor.objects.get(name="Dr. Tanvir Hasan"),
+                                  appointment_date=date(2026, 12, 20), problem="Child has fever")
+
+# ---------- 4. READ / QUERIES -----------------------------------------
+print(Doctor.objects.all())
+print(Doctor.objects.get(name="Dr. Rafiq Ahmed"))
+print(Doctor.objects.filter(specialization="Child"))
+print(Doctor.objects.exclude(is_available=True))
+print(Doctor.objects.filter(consultation_fee__gte=800).order_by("-consultation_fee"))
+
+# related records (forward and reverse)
+print(Doctor.objects.filter(department__name="Child Care Department"))
+print(medicine.doctors.all())
+print(Doctor.objects.select_related("department").values("name", "department__name", "department__floor"))
+print(u.appointment_requests.all(), u.patient_profile.phone)
+
+# count
+print("Total doctors:", Doctor.objects.count())
+print(Department.objects.annotate(total=Count("doctors")).values("name", "total"))
+print(Doctor.objects.aggregate(avg_fee=Avg("consultation_fee")))
+
+# order
+print(Doctor.objects.order_by("joining_date").values_list("name", "joining_date"))
+print(Doctor.objects.order_by("-consultation_fee").first())
+
+# custom manager - only available doctors
+print(Doctor.available.all())
+print(Doctor.available.count())
+print(Doctor.available.by_specialization("Child"))
+
+# ---------- 5. UPDATE ---------------------------------------------------
+d = Doctor.objects.get(name="Dr. Salma Begum")
+d.consultation_fee = Decimal("1100")
+d.save()
+Doctor.objects.filter(department=child).update(is_available=True)
+d.consultation_fee = Decimal("1000"); d.save()          # restore Annexure value
+Doctor.objects.filter(name="Dr. Salma Begum").update(is_available=False)
+
+# ---------- 6. DELETE ---------------------------------------------------
+temp.delete()
+print(Doctor.objects.filter(name="Dr. Temp Doctor").exists())   # False

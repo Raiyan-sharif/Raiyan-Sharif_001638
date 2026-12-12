@@ -1,0 +1,15 @@
+{% extends "clinic/base.html" %}
+{% block title %}Enquiry{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <h1 class="h3 mb-3">Send an Enquiry</h1>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "clinic/_form_errors.html" %}
+      {% for field in form %}{% include "clinic/_field.html" %}{% endfor %}
+      <button type="submit" class="btn btn-success">Send enquiry</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

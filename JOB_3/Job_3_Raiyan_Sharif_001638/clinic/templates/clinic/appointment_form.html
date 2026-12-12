@@ -1,0 +1,16 @@
+{% extends "clinic/base.html" %}
+{% block title %}Request appointment{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <h1 class="h3 mb-3">Request an appointment</h1>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "clinic/_form_errors.html" %}
+      {% for field in form %}{% include "clinic/_field.html" %}{% endfor %}
+      <button class="btn btn-success">Send request</button>
+      <a href="{% url 'clinic:my_appointments' %}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

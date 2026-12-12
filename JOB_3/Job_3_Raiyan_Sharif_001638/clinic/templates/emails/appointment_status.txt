@@ -1,0 +1,13 @@
+Dear {{ user.first_name|default:user.username }},
+
+Your appointment request has been {{ a.status|upper }}.
+
+Doctor:  {{ a.doctor.name }} ({{ a.doctor.department.name }}, floor {{ a.doctor.department.floor }})
+Date:    {{ a.appointment_date|date:"l, d F Y" }}
+Problem: {{ a.problem }}
+{% if a.status == "Approved" %}
+Please arrive 15 minutes early and bring any previous reports.
+{% else %}
+Please request another date or choose another doctor on our website.
+{% endif %}
+Green Life Clinic

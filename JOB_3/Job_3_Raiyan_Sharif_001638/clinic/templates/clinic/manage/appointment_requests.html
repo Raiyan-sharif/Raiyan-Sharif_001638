@@ -1,0 +1,40 @@
+{% extends "clinic/base.html" %}
+{% block title %}Appointment requests{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Appointment requests</h1>
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if not status %}active{% endif %}" href="?">All</a></li>
+  {% for s, n in counts.items %}
+  <li class="nav-item"><a class="nav-link {% if status == s %}active{% endif %}" href="?status={{ s }}">{{ s }} <span class="badge bg-light text-dark">{{ n }}</span></a></li>
+  {% endfor %}
+</ul>
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+  <thead class="table-success"><tr><th>#</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Problem</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+  <tbody>
+  {% for a in appointments %}
+    <tr>
+      <td>{{ a.pk }}</td>
+      <td>{{ a.patient.get_full_name|default:a.patient.username }}</td>
+      <td>{{ a.doctor.name }}</td>
+      <td>{{ a.appointment_date|date:"d M Y" }}</td>
+      <td>{{ a.problem|truncatewords:8 }}</td>
+      <td><span class="badge {% if a.status == 'Approved' %}bg-success{% elif a.status == 'Rejected' %}bg-danger{% else %}bg-warning text-dark{% endif %}">{{ a.status }}</span></td>
+      <td class="text-end text-nowrap">
+        {% if a.status != 'Approved' %}
+        <form method="post" action="{% url 'clinic:appointment_set_status' a.pk 'approve' %}" class="d-inline">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-success">Approve</button></form>
+        {% endif %}
+        {% if a.status != 'Rejected' %}
+        <form method="post" action="{% url 'clinic:appointment_set_status' a.pk 'reject' %}" class="d-inline">{% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn btn-sm btn-outline-danger">Reject</button></form>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7"><div class="alert alert-info mb-0">No requests.</div></td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

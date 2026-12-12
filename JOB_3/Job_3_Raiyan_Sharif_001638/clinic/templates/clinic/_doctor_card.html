@@ -1,0 +1,17 @@
+{% load humanize %}
+<div class="col-12 col-sm-6 col-lg-3">
+  <div class="card h-100 doctor-card shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title">{{ doctor.name }}</h5>
+      <h6 class="card-subtitle mb-2 text-muted">{{ doctor.specialization|upper }}</h6>
+      <p class="card-text small mb-1">{{ doctor.department.name }}</p>
+      <p class="card-text mb-1">Fee: <strong>{{ doctor.consultation_fee|floatformat:0|intcomma }} Tk</strong></p>
+      <span class="badge {% if doctor.is_available %}bg-success{% else %}bg-secondary{% endif %}">
+        {{ doctor.is_available|yesno:"Available,Not available" }}
+      </span>
+    </div>
+    <div class="card-footer bg-transparent border-0">
+      <a href="{% url 'clinic:doctor_detail' doctor.pk %}" class="btn btn-outline-success btn-sm w-100">View details</a>
+    </div>
+  </div>
+</div>

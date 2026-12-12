@@ -1,0 +1,43 @@
+digraph ClinicClassDiagram {
+  graph [rankdir=TB, fontname="Helvetica", label="Green Life Clinic - Class Diagram", labelloc=t, fontsize=20, nodesep=0.8, ranksep=0.9, bgcolor=white];
+  node  [shape=plaintext, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=10, color="#444444"];
+
+  User [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#f5f5f5">
+    <tr><td bgcolor="#6c757d"><font color="white"><b>User</b> (django.contrib.auth)</font></td></tr>
+    <tr><td align="left">+ id: AutoField (PK)<br align="left"/>+ username: CharField(150, unique)<br align="left"/>+ first_name: CharField<br align="left"/>+ last_name: CharField<br align="left"/>+ email: EmailField<br align="left"/>+ password: CharField<br align="left"/>+ is_active: BooleanField<br align="left"/>+ is_staff: BooleanField<br align="left"/></td></tr></table>>];
+
+  Department [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#e9f7ef">
+    <tr><td bgcolor="#198754"><font color="white"><b>Department</b></font></td></tr>
+    <tr><td align="left">+ id: BigAutoField (PK)<br align="left"/>+ name: CharField(100, unique)<br align="left"/>+ floor: PositiveSmallIntegerField<br align="left"/></td></tr>
+    <tr><td align="left" border="1" sides="t">+ __str__()<br align="left"/></td></tr></table>>];
+
+  Doctor [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#e9f7ef">
+    <tr><td bgcolor="#198754"><font color="white"><b>Doctor</b></font></td></tr>
+    <tr><td align="left">+ id: BigAutoField (PK)<br align="left"/>+ name: CharField(100)<br align="left"/>+ department: ForeignKey → Department<br align="left"/>+ specialization: CharField(choices: Medicine, Child, Skin, Eye)<br align="left"/>+ joining_date: DateField<br align="left"/>+ consultation_fee: DecimalField(8,2)<br align="left"/>+ is_available: BooleanField<br align="left"/></td></tr>
+    <tr><td align="left" border="1" sides="t">+ objects: Manager<br align="left"/>+ available: AvailableDoctorManager<br align="left"/>+ get_absolute_url()<br align="left"/></td></tr></table>>];
+
+  PatientProfile [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#e7f1ff">
+    <tr><td bgcolor="#0d6efd"><font color="white"><b>PatientProfile</b></font></td></tr>
+    <tr><td align="left">+ id: BigAutoField (PK)<br align="left"/>+ user: OneToOneField → User<br align="left"/>+ phone: CharField(14)<br align="left"/>+ address: TextField<br align="left"/></td></tr></table>>];
+
+  AppointmentRequest [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#fff8e1">
+    <tr><td bgcolor="#fd7e14"><font color="white"><b>AppointmentRequest</b></font></td></tr>
+    <tr><td align="left">+ id: BigAutoField (PK)<br align="left"/>+ patient: ForeignKey → User<br align="left"/>+ doctor: ForeignKey → Doctor<br align="left"/>+ appointment_date: DateField<br align="left"/>+ problem: TextField<br align="left"/>+ status: CharField(Pending | Approved | Rejected)<br align="left"/>+ created_at: DateTimeField<br align="left"/></td></tr>
+    <tr><td align="left" border="1" sides="t">unique(patient, doctor, appointment_date)<br align="left"/></td></tr></table>>];
+
+  AvailableDoctorManager [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#ffffff">
+    <tr><td bgcolor="#adb5bd"><b>AvailableDoctorManager</b> (models.Manager)</td></tr>
+    <tr><td align="left">+ get_queryset(): is_available=True<br align="left"/>+ by_specialization(spec)<br align="left"/></td></tr></table>>];
+
+  AppointmentRequestDAO [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#ffffff">
+    <tr><td bgcolor="#adb5bd"><b>AppointmentRequestDAO</b></td></tr>
+    <tr><td align="left">+ create(patient, doctor, date, problem)<br align="left"/>+ get(pk) / list_all(status) / list_for_patient(user)<br align="left"/>+ update_status(pk, status) / approve(pk) / reject(pk)<br align="left"/>+ delete(pk, patient)<br align="left"/></td></tr></table>>];
+
+  Department -> Doctor [dir=both, arrowtail=odiamond, arrowhead=none, taillabel="1", headlabel="0..*", label=" has "];
+  Doctor -> AppointmentRequest [arrowhead=none, taillabel="1", headlabel="0..*", label=" receives "];
+  User -> AppointmentRequest [arrowhead=none, taillabel="1", headlabel="0..*", label=" makes "];
+  User -> PatientProfile [arrowhead=none, taillabel="1", headlabel="0..1", label=" profile "];
+  AvailableDoctorManager -> Doctor [style=dashed, arrowhead=vee, label=" manages "];
+  AppointmentRequestDAO -> AppointmentRequest [style=dashed, arrowhead=vee, label=" CRUD "];
+}
