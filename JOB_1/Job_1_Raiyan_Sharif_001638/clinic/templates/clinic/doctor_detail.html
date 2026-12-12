@@ -1,5 +1,5 @@
 {% extends "clinic/base.html" %}
-{% load humanize %}
+{% load humanize static %}
 {% block title %}{{ doctor.name }}{% endblock %}
 {% block content %}
 <nav aria-label="breadcrumb">
@@ -9,7 +9,13 @@
   </ol>
 </nav>
 <div class="card shadow-sm">
-  <div class="card-header bg-success text-white"><h1 class="h4 mb-0">{{ doctor.name }}</h1></div>
+  <div class="card-header bg-success text-white d-flex align-items-center gap-3">
+    <img src="{% static 'img/doctor-avatar.jpg' %}" alt="{{ doctor.name }}" class="rounded-circle doctor-avatar-lg">
+    <div>
+      <h1 class="h4 mb-0">{{ doctor.name }}</h1>
+      <small class="opacity-75"><i class="bi bi-award me-1"></i>{{ doctor.specialization }} &middot; {{ doctor.department }}</small>
+    </div>
+  </div>
   <div class="card-body">
     <table class="table table-borderless mb-3">
       <tr><th class="w-25">Department</th><td>{{ doctor.department }}</td></tr>
@@ -18,8 +24,8 @@
       <tr><th>Consultation fee</th><td>{{ doctor.fee|intcomma }} Tk</td></tr>
       <tr><th>Available</th><td>{{ doctor.available|yesno:"Yes - you can book today,No - currently unavailable" }}</td></tr>
     </table>
-    <a href="{% url 'clinic:enquiry' %}?doctor={{ doctor.id }}" class="btn btn-success">Send an enquiry</a>
-    <a href="{% url 'clinic:doctor_list' %}" class="btn btn-outline-secondary">Back to list</a>
+    <a href="{% url 'clinic:enquiry' %}?doctor={{ doctor.id }}" class="btn btn-success"><i class="bi bi-envelope me-1"></i>Send an enquiry</a>
+    <a href="{% url 'clinic:doctor_list' %}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back to list</a>
   </div>
 </div>
 {% endblock %}
