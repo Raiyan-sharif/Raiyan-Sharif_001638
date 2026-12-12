@@ -34,7 +34,17 @@ DOCTORS = [
     },
     {
         "id": 4,
-        "name": "Dr. Nusrat Jahan",
+        "name": "Dr. Raiyan Sharif",
+        "department": "Child Care Department",
+        "dept_slug": "child-care",
+        "specialization": "Eye",
+        "joining_date": date(2021, 3, 20),
+        "fee": 700,
+        "available": True,
+    },
+     {
+        "id": 5,
+        "name": "Dr. X",
         "department": "Child Care Department",
         "dept_slug": "child-care",
         "specialization": "Eye",

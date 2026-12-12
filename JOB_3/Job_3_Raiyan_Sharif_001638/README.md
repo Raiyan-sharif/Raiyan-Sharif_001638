@@ -18,12 +18,12 @@ python manage.py collectstatic --noinput
 ```
 
 ### Start the Server
-- **Without real SMTP (prints emails to terminal):**
+`clinic_project/settings.py` automatically loads a local `.env` file (see `.env.example`, ignored by `.gitignore`):
+- **With `.env` configured (or Gmail SMTP env vars):**
   ```powershell
-  $env:DJANGO_DEBUG="True"
   python manage.py runserver
   ```
-- **With Gmail SMTP (real email delivery):**
+- **Or via PowerShell variables directly:**
   ```powershell
   $env:EMAIL_HOST_USER="yourgmail@gmail.com"
   $env:EMAIL_HOST_PASSWORD="<16-char-google-app-password>"
