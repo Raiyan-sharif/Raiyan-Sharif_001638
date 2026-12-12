@@ -1,0 +1,12 @@
+{% extends "clinic/base.html" %}
+{% block title %}{{ department }}{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ department|title }}</h1>
+<div class="row g-3">
+  {% for doctor in doctors %}
+    {% include "clinic/_doctor_card.html" %}
+  {% empty %}
+    <div class="col-12"><div class="alert alert-info">No doctors in this department yet.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

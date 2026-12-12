@@ -1,0 +1,41 @@
+{% extends "clinic/base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<div class="p-4 p-md-5 mb-4 bg-light rounded-3 hero">
+  <h1 class="display-6 fw-bold">Find the right doctor at Green Life Clinic</h1>
+  <p class="lead">{{ total }} doctor{{ total|pluralize }} in {{ departments|length }} departments &middot; {{ available_count }} available today.</p>
+  <form class="row g-2" method="get" action="{% url 'clinic:home' %}">
+    <div class="col-12 col-md-9">
+      <input type="search" name="q" value="{{ query }}" class="form-control form-control-lg"
+             placeholder="Search by name or specialization (e.g. Child, Eye)">
+    </div>
+    <div class="col-12 col-md-3 d-grid">
+      <button class="btn btn-success btn-lg" type="submit">Search</button>
+    </div>
+  </form>
+</div>
+
+{% if query %}
+  <h2 class="h4 mb-3">Results for "{{ query }}" ({{ doctors|length }})</h2>
+  <div class="row g-3">
+    {% for doctor in doctors %}
+      {% include "clinic/_doctor_card.html" %}
+    {% empty %}
+      <div class="col-12"><div class="alert alert-warning">No doctor matched "{{ query }}".</div></div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="row g-3">
+    {% for slug, name in departments.items %}
+    <div class="col-md-6">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title">{{ name }}</h5>
+          <a class="btn btn-success" href="{% url 'clinic:department' slug %}">See doctors</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

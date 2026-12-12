@@ -1,0 +1,37 @@
+{% extends "clinic/base.html" %}
+{% block title %}Enquiry{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <h1 class="h3 mb-3">Send an Enquiry</h1>
+    <form method="post" novalidate id="enquiryForm">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="name" class="form-label">Your name</label>
+        <input type="text" id="name" name="name" value="{{ data.name }}" class="form-control {% if errors.name %}is-invalid{% endif %}" required>
+        {% if errors.name %}<div class="invalid-feedback">{{ errors.name }}</div>{% endif %}
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" id="email" name="email" value="{{ data.email }}" class="form-control {% if errors.email %}is-invalid{% endif %}" required>
+        {% if errors.email %}<div class="invalid-feedback">{{ errors.email }}</div>{% endif %}
+      </div>
+      <div class="mb-3">
+        <label for="doctor" class="form-label">Doctor (optional)</label>
+        <select id="doctor" name="doctor" class="form-select">
+          <option value="">{{ ""|default:"-- Any doctor --" }}</option>
+          {% for d in doctors %}
+            <option value="{{ d.id }}" {% if data.doctor == d.id|stringformat:"s" or request.GET.doctor == d.id|stringformat:"s" %}selected{% endif %}>{{ d.name }} ({{ d.specialization }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="mb-3">
+        <label for="message" class="form-label">Message</label>
+        <textarea id="message" name="message" rows="4" class="form-control {% if errors.message %}is-invalid{% endif %}" required minlength="10">{{ data.message }}</textarea>
+        {% if errors.message %}<div class="invalid-feedback">{{ errors.message }}</div>{% endif %}
+      </div>
+      <button type="submit" class="btn btn-success">Send enquiry</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "clinic/base.html" %}
+{% load humanize %}
+{% block title %}{{ doctor.name }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="{% url 'clinic:doctor_list' %}">Doctors</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ doctor.name }}</li>
+  </ol>
+</nav>
+<div class="card shadow-sm">
+  <div class="card-header bg-success text-white"><h1 class="h4 mb-0">{{ doctor.name }}</h1></div>
+  <div class="card-body">
+    <table class="table table-borderless mb-3">
+      <tr><th class="w-25">Department</th><td>{{ doctor.department }}</td></tr>
+      <tr><th>Specialization</th><td>{{ doctor.specialization|upper }}</td></tr>
+      <tr><th>Joining date</th><td>{{ doctor.joining_date|date:"l, d F Y" }} ({{ doctor.joining_date|timesince }} ago)</td></tr>
+      <tr><th>Consultation fee</th><td>{{ doctor.fee|intcomma }} Tk</td></tr>
+      <tr><th>Available</th><td>{{ doctor.available|yesno:"Yes - you can book today,No - currently unavailable" }}</td></tr>
+    </table>
+    <a href="{% url 'clinic:enquiry' %}?doctor={{ doctor.id }}" class="btn btn-success">Send an enquiry</a>
+    <a href="{% url 'clinic:doctor_list' %}" class="btn btn-outline-secondary">Back to list</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,7 @@
+# Install with:  pip install -r requirements.txt
+Django==5.2.20
+asgiref==3.13.0
+sqlparse==0.6.1
+tzdata>=2024.1        # time zone data (needed on Windows)
+djangorestframework==3.18.3
+django-filter==26.2
