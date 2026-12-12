@@ -1,0 +1,123 @@
+[
+{
+  "model": "clinic.department",
+  "pk": 1,
+  "fields": {
+    "name": "Medicine Department",
+    "floor": 1
+  }
+},
+{
+  "model": "clinic.department",
+  "pk": 2,
+  "fields": {
+    "name": "Child Care Department",
+    "floor": 2
+  }
+},
+{
+  "model": "clinic.doctor",
+  "pk": 1,
+  "fields": {
+    "name": "Dr. Rafiq Ahmed",
+    "department": 1,
+    "specialization": "Medicine",
+    "joining_date": "2016-05-01",
+    "consultation_fee": "800.00",
+    "is_available": true
+  }
+},
+{
+  "model": "clinic.doctor",
+  "pk": 2,
+  "fields": {
+    "name": "Dr. Salma Begum",
+    "department": 1,
+    "specialization": "Skin",
+    "joining_date": "2019-08-15",
+    "consultation_fee": "1000.00",
+    "is_available": false
+  }
+},
+{
+  "model": "clinic.doctor",
+  "pk": 3,
+  "fields": {
+    "name": "Dr. Tanvir Hasan",
+    "department": 2,
+    "specialization": "Child",
+    "joining_date": "2014-01-10",
+    "consultation_fee": "900.00",
+    "is_available": true
+  }
+},
+{
+  "model": "clinic.doctor",
+  "pk": 4,
+  "fields": {
+    "name": "Dr. Nusrat Jahan",
+    "department": 2,
+    "specialization": "Eye",
+    "joining_date": "2021-03-20",
+    "consultation_fee": "700.00",
+    "is_available": true
+  }
+},
+{
+  "model": "clinic.patientprofile",
+  "pk": 1,
+  "fields": {
+    "user": 1,
+    "phone": "01712345678",
+    "address": "Mirpur, Dhaka"
+  }
+},
+{
+  "model": "clinic.appointmentrequest",
+  "pk": 1,
+  "fields": {
+    "patient": 1,
+    "doctor": 3,
+    "appointment_date": "2026-12-20",
+    "problem": "Child has fever",
+    "status": "Pending",
+    "created_at": "2026-12-12T05:51:28.624Z"
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$CVSuXPLvlZ0CkJdBAsOtEP$L8V15b0Xvoh+b1ezKk/l/fYLIG/MYtg8CYTKX4FF6Fc=",
+    "last_login": "2026-12-12T05:51:53.648Z",
+    "is_superuser": false,
+    "username": "rahim",
+    "first_name": "Rahim",
+    "last_name": "",
+    "email": "rahim@example.com",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-12-12T05:51:28.438Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$74tH53C67EWHitTxvpcuF3$P2Avmmo2rsac2vLqE6s5+eu55ZsrTVsthurWeRoD80Q=",
+    "last_login": null,
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@greenlife.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-12-12T05:51:53.233Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]

@@ -1,0 +1,16 @@
+/* Green Life Clinic custom styles */
+:root { --clinic-green: #198754; }
+
+.hero {
+  background: linear-gradient(135deg, #e9f7ef 0%, #ffffff 100%);
+  border-left: 6px solid var(--clinic-green);
+}
+
+.doctor-card { transition: transform .15s ease, box-shadow .15s ease; }
+.doctor-card:hover { transform: translateY(-4px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.12) !important; }
+
+.navbar-brand img { object-fit: contain; }
+
+@media (max-width: 576px) {
+  .display-6 { font-size: 1.5rem; }
+}

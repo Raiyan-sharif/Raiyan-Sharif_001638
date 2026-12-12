@@ -1,0 +1,12 @@
+{% extends "clinic/base.html" %}
+{% block title %}Delete doctor{% endblock %}
+{% block content %}
+<div class="alert alert-danger">
+  <h1 class="h4">Delete {{ object.name }}?</h1>
+  <p>This also deletes their appointment requests. This cannot be undone.</p>
+  <form method="post">{% csrf_token %}
+    <button class="btn btn-danger">Yes, delete</button>
+    <a href="{% url 'clinic:manage_doctors' %}" class="btn btn-outline-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

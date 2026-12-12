@@ -1,0 +1,30 @@
+{% extends "clinic/base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white"><h1 class="h4 mb-0">Patient registration</h1></div>
+      <div class="card-body">
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "clinic/_form_errors.html" %}
+          {# Rendered field by field #}
+          <div class="row">
+            <div class="col-md-6">{% with field=form.username %}{% include "clinic/_field.html" %}{% endwith %}</div>
+            <div class="col-md-6">{% with field=form.email %}{% include "clinic/_field.html" %}{% endwith %}</div>
+            <div class="col-md-6">{% with field=form.first_name %}{% include "clinic/_field.html" %}{% endwith %}</div>
+            <div class="col-md-6">{% with field=form.last_name %}{% include "clinic/_field.html" %}{% endwith %}</div>
+            <div class="col-md-6">{% with field=form.phone %}{% include "clinic/_field.html" %}{% endwith %}</div>
+            <div class="col-md-6">{% with field=form.address %}{% include "clinic/_field.html" %}{% endwith %}</div>
+            <div class="col-md-6">{% with field=form.password1 %}{% include "clinic/_field.html" %}{% endwith %}</div>
+            <div class="col-md-6">{% with field=form.password2 %}{% include "clinic/_field.html" %}{% endwith %}</div>
+          </div>
+          <button type="submit" class="btn btn-success">Create account</button>
+          <span class="ms-2 small">Already registered? <a href="{% url 'login' %}">Log in</a></span>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
