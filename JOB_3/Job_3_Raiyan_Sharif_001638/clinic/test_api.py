@@ -129,3 +129,66 @@ class EmailTests(TestCase):
         self.assertEqual(len(mail.outbox), 1)
         self.assertEqual(mail.outbox[0].to, ["rahim@x.com"])
         self.assertIn("REJECTED", mail.outbox[0].body)
+
+
+class PatientAndAppointmentApiTests(ApiTestBase):
+    def test_register_and_activate_api(self):
+        r = self.client.post("/api/register/", {
+            "username": "sadia",
+            "first_name": "Sadia",
+            "email": "sadia@x.com",
+            "phone": "+88 01912-345678",
+            "address": "Banani, Dhaka",
+            "password1": "Strong@pass1",
+            "password2": "Strong@pass1",
+        }, format="json")
+        self.assertEqual(r.status_code, status.HTTP_201_CREATED)
+        self.assertFalse(r.data["is_active"])
+        self.assertEqual(len(mail.outbox), 1)
+        path = re.search(r"http://testserver(\S+)", mail.outbox[0].body).group(1)
+        api_path = path.replace("/activate/", "/api/activate/")
+        self.assertEqual(self.client.get(api_path).status_code, status.HTTP_200_OK)
+        self.assertTrue(User.objects.get(username="sadia").is_active)
+
+    def test_profile_api_read_and_update(self):
+        self.auth(self.user_token)
+        r = self.client.get("/api/profile/")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
+        r = self.client.patch("/api/profile/", {"phone": "01712345678", "address": "Uttara"}, format="json")
+        self.assertEqual(r.status_code, status.HTTP_200_OK)
+        self.assertEqual(r.data["phone"], "01712345678")
+        self.assertEqual(r.data["address"], "Uttara")
+
+    def test_appointment_api_flow(self):
+        day = (date.today() + timedelta(days=3)).isoformat()
+        doc_id = Doctor.objects.get(name="Dr. Rafiq Ahmed").pk
+
+        # Patient creates appointment
+        self.auth(self.user_token)
+        r = self.client.post("/api/appointments/", {
+            "doctor": doc_id,
+            "appointment_date": day,
+            "problem": "Fever for 2 days",
+        }, format="json")
+        self.assertEqual(r.status_code, status.HTTP_201_CREATED)
+        appt_id = r.data["id"]
+
+        # Duplicate date with same doctor is rejected
+        r_dup = self.client.post("/api/appointments/", {
+            "doctor": doc_id,
+            "appointment_date": day,
+            "problem": "Again",
+        }, format="json")
+        self.assertEqual(r_dup.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Patient cannot approve
+        r_forbid = self.client.post(f"/api/appointments/{appt_id}/approve/")
+        self.assertEqual(r_forbid.status_code, status.HTTP_403_FORBIDDEN)
+
+        # Admin approves and sends email
+        self.auth(self.admin_token)
+        r_ok = self.client.post(f"/api/appointments/{appt_id}/approve/")
+        self.assertEqual(r_ok.status_code, status.HTTP_200_OK)
+        self.assertEqual(r_ok.data["status"], "Approved")
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn("APPROVED", mail.outbox[0].body)

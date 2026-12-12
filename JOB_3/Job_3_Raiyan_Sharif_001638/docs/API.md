@@ -5,10 +5,15 @@ Base URL (local): `http://127.0.0.1:8000/api/` · Live: `https://<your-username>
 | Method | Endpoint | Who |
 |---|---|---|
 | POST | `/api/token/` (username, password) | anyone → returns `{"token": "..."}` |
+| POST | `/api/register/` | anyone → register patient + email activation link |
+| GET | `/api/activate/<uidb64>/<token>/` | anyone → activate account |
+| GET / PATCH | `/api/profile/` | user with a token → view/update phone & address |
 | GET | `/api/departments/`, `/api/departments/<id>/` | anyone |
 | GET | `/api/doctors/`, `/api/doctors/<id>/` | anyone |
 | POST / PUT / PATCH | `/api/doctors/`, `/api/doctors/<id>/` | user with a token |
 | DELETE | `/api/doctors/<id>/` | admin (staff) only |
+| GET / POST / DELETE | `/api/appointments/`, `/api/appointments/<id>/` | user with a token |
+| POST | `/api/appointments/<id>/approve/` or `reject/` | admin (staff) only → updates status + emails patient |
 
 Search, filter, pagination (5 per page):
 ```

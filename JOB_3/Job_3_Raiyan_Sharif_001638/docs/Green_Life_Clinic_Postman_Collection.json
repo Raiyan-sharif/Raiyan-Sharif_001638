@@ -1,0 +1,247 @@
+{
+  "info": {
+    "name": "Green Life Clinic API (Job 03)",
+    "description": "Complete Postman collection for Green Life Clinic REST API: Auth/Token, Registration, Profile, Departments, Doctors (search/filter/pagination), and Appointment Requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "patient_token", "value": "" },
+    { "key": "admin_token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth & Account",
+      "item": [
+        {
+          "name": "Get Patient Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('patient_token', pm.response.json().token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"rahim\",\n  \"password\": \"Rahim@12345\"\n}"
+            },
+            "url": "{{base_url}}/api/token/"
+          }
+        },
+        {
+          "name": "Get Admin Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('admin_token', pm.response.json().token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin@12345\"\n}"
+            },
+            "url": "{{base_url}}/api/token/"
+          }
+        },
+        {
+          "name": "Register New Patient",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"karim102\",\n  \"first_name\": \"Karim\",\n  \"last_name\": \"Uddin\",\n  \"email\": \"karim@example.com\",\n  \"phone\": \"01812345678\",\n  \"address\": \"Dhanmondi, Dhaka\",\n  \"password1\": \"Strong@pass1\",\n  \"password2\": \"Strong@pass1\"\n}"
+            },
+            "url": "{{base_url}}/api/register/"
+          }
+        },
+        {
+          "name": "Get My Profile (Token)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Token {{patient_token}}" }],
+            "url": "{{base_url}}/api/profile/"
+          }
+        },
+        {
+          "name": "Update My Profile (Token)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Token {{patient_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"01712345678\",\n  \"address\": \"Uttara, Dhaka\"\n}"
+            },
+            "url": "{{base_url}}/api/profile/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Departments",
+      "item": [
+        {
+          "name": "List Departments (Public)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/departments/"
+          }
+        },
+        {
+          "name": "Create Department (Token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Token {{admin_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cardiology Department\",\n  \"floor\": 3\n}"
+            },
+            "url": "{{base_url}}/api/departments/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Doctors",
+      "item": [
+        {
+          "name": "List Doctors (Paginated, 5/page)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/doctors/?page=1"
+          }
+        },
+        {
+          "name": "Search Doctors by Name/Department",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/doctors/?search=child care"
+          }
+        },
+        {
+          "name": "Filter Doctors (Specialization & Available)",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/api/doctors/?specialization=Child&is_available=true"
+          }
+        },
+        {
+          "name": "Add Doctor (Token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Token {{patient_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Karim Hossain\",\n  \"department\": 1,\n  \"specialization\": \"Medicine\",\n  \"joining_date\": \"2025-01-15\",\n  \"consultation_fee\": \"650.00\",\n  \"is_available\": true\n}"
+            },
+            "url": "{{base_url}}/api/doctors/"
+          }
+        },
+        {
+          "name": "Update Doctor Fee (Token)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Authorization", "value": "Token {{patient_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"consultation_fee\": \"750.00\"\n}"
+            },
+            "url": "{{base_url}}/api/doctors/1/"
+          }
+        },
+        {
+          "name": "Delete Doctor (Admin Token Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Token {{admin_token}}" }],
+            "url": "{{base_url}}/api/doctors/5/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Appointment Requests",
+      "item": [
+        {
+          "name": "List My / All Appointments (Token)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Token {{patient_token}}" }],
+            "url": "{{base_url}}/api/appointments/"
+          }
+        },
+        {
+          "name": "Request Appointment (Patient Token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Token {{patient_token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctor\": 1,\n  \"appointment_date\": \"2026-12-25\",\n  \"problem\": \"Regular checkup and fever\"\n}"
+            },
+            "url": "{{base_url}}/api/appointments/"
+          }
+        },
+        {
+          "name": "Approve Appointment (Admin Token)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Token {{admin_token}}" }],
+            "url": "{{base_url}}/api/appointments/1/approve/"
+          }
+        },
+        {
+          "name": "Reject Appointment (Admin Token)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Token {{admin_token}}" }],
+            "url": "{{base_url}}/api/appointments/1/reject/"
+          }
+        },
+        {
+          "name": "Cancel Pending Appointment (Patient Token)",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Token {{patient_token}}" }],
+            "url": "{{base_url}}/api/appointments/1/"
+          }
+        }
+      ]
+    }
+  ]
+}
